@@ -1,0 +1,6 @@
+This program is provided with the uHand UNO.
+
+The functions include:
+1. Knob control
+2. APP Bluetooth control
+3. Action group control
