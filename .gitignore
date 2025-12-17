@@ -1,0 +1,57 @@
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor/IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+/dist/
+/build/
+project.exe
+*.out
+*.o
+*.obj
+
+# PlatformIO / Arduino
+.pio/
+.pioenvs/
+lib_deps/
+
+# Compiled firmware and binaries
+*.bin
+*.elf
+*.hex
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Logs
+*.log
+
+# Env and secrets
+.env
+secrets.json
+
+# Misc
+coverage/
+*.sqlite3
+.vagrant/
+
+# Keep README and source files tracked
+!README.MD
+!index.html
+!index.js
+!index.css

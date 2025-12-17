@@ -106,11 +106,19 @@ async function sendToSerial(data) {
   }
 }
 
-// Function to map normalized curl to degrees (0 to 180 for thumb, 180 to 0 for others)
+// Thay thế hàm cũ bằng hàm này
 function mapCurlToDegrees(normalizedCurl, isThumb) {
-  return isThumb
-    ? Math.round(normalizedCurl * 180)
-    : Math.round((1 - normalizedCurl) * 180);
+  let degrees = (1 - normalizedCurl) * 180;
+
+  if (degrees > 140) { 
+    degrees = 180; 
+  }
+  
+  if (degrees < 30) {
+    degrees = 0;
+  }
+
+  return Math.round(degrees);
 }
 
 // Function to calculate and normalize finger curl
@@ -156,7 +164,7 @@ hands.onResults((results) => {
     );
 
     // Format the string for the serial port
-    const serialData = `#${degrees[0]} ${degrees[1]} ${degrees[2]} ${degrees[3]} ${degrees[4]} 90`;
+    const serialData = `#${degrees[0]} ${degrees[1]} ${degrees[2]} ${degrees[3]} ${degrees[4]}\n`;
     console.log(serialData);
 
     sendToSerial(serialData);
